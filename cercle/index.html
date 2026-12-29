@@ -64,6 +64,7 @@ a{color:inherit}
 <section id="v-home" class="view on">
  <div id="nextCard" class="card dark" style="margin-top:-14px"></div>
  <div id="whyCard"></div>
+ <div class="card"><p class="lab">Qui je suis</p><h2 style="font-size:24px">Moi, c'est Moësha 🤍</h2><p class="muted" style="margin:8px 0 14px">Maman de deux, partie du RSA, en route vers 100 000 € avant mes 25 ans.</p><button class="btn ghost" data-bio>Lire mon histoire</button></div>
  <div class="card">
   <p class="lab">Tes fiches pratiques</p>
   <h2 style="font-size:24px">Une vidéo t'a parlé ?</h2>
@@ -399,15 +400,25 @@ function presentMsg(){const L={A:'je pars de zéro',B:'j\'ai déjà posté un pe
  return `Coucou tout le monde ! Moi c'est ${S.name||'___'}. Où j'en suis : ${L[S.lvl]||'___'}. Je fais ça pour : ${S.why||'___'}. Mon objectif pour les 30 prochains jours : ${S.goal||'___'} 🤍`}
 function openStep(id){
  if(id==='video'){open(`<p class="lab">Commence ici</p><h2>Ma vidéo de bienvenue</h2><p>2 minutes. Je t'explique comment le Cercle marche, et par où commencer.</p><a class="btn" href="https://youtube.com/shorts/zm48IiqIDUw" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder la vidéo</a><button class="btn ghost" data-finish="video">C'est fait</button>`);return}
- if(id==='depart'){intro(0);return}
+ if(id==='depart'){intro(1);return}
  if(id==='presente'){const m=presentMsg();open(`<p class="lab">Commence ici</p><h2>Présente-toi</h2><p>Pas besoin de vidéo, un petit message écrit, c'est parfait. Je te l'ai préparé avec tes réponses :</p><div class="copybox">${esc(m)}</div><button class="btn gold" data-post="presente" style="margin:0 0 12px">Copier et ouvrir le groupe</button><p class="small">Colle-le dans « On discute ».</p><button class="btn ghost" data-finish="presente">C'est fait</button>`);return}
  if(id[0]==='b'){const i=+id.slice(1),b=BASES[i];open(`<p class="lab">Les bases · vidéo ${i+1} sur 7</p><h2>${esc(b[0])}</h2><p>Une petite vidéo, et tu coches.</p><a class="btn" href="${b[1]}" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder sur TikTok</a><button class="btn ghost" data-finish="${id}">C'est vu</button>`);return}
  const i=LECONS.findIndex(l=>l.id===id);if(i>-1)openLecon(LECONS[i],i)}
 
 /* ---------- fiche de départ (intro) ---------- */
 let ist=0;
+const BIO=`<p style="opacity:.85">Moi, c'est <b>Moësha</b>. J'ai 23 ans, je suis maman de deux enfants, et il n'y a pas si longtemps, j'étais au RSA.</p>
+<p style="opacity:.85">Je disais non à mes enfants à la caisse. Et le soir, je pleurais en cherchant des solutions pour gagner de l'argent.</p>
+<p style="opacity:.85">Un jour, je suis tombée sur le business en ligne, sur TikTok. J'y croyais pas. J'ai quand même essayé. J'ai fait ma 1re vente… puis j'ai tout lâché.</p>
+<p style="opacity:.85">En octobre 2025, j'ai recommencé, avec un plan pour ne plus abandonner. Résultat : plus de 5 000 € en moins de 3 mois, depuis mon téléphone, avec mes deux enfants à côté.</p>
+<p style="opacity:.85">Aujourd'hui, je me suis lancé un défi : <b>100 000 € avant mes 25 ans</b>. Et je le fais en montrant tout, les galères comprises.</p>
+<p class="ex" style="color:var(--b)">J'ai créé le Cercle pour te donner ce que j'aurais voulu avoir au début : les bases, gratuitement, une étape à la fois, et des gens qui avancent avec toi.</p>
+<p style="opacity:.85">Que tu sois maman, étudiante, salariée ou en recherche d'emploi, t'as pas besoin d'être experte ni d'avoir 10 000 abonnés. T'as besoin de commencer.</p>
+<p class="serif" style="font-size:20px;font-style:italic;margin:0 0 4px">Avec tout mon cœur,<br>Moësha 🤍</p>
+<p style="font-size:12px;opacity:.6;margin:8px 0 0">Mes résultats sont personnels et ne sont pas une garantie de revenus.</p>`;
 const IN=[
- ()=>`<h2>Bienvenue dans le Cercle 🤍</h2><p style="opacity:.85">Ici, tu apprends les bases du business en ligne, une étape à la fois, même si tu pars de zéro. On commence par ta fiche de départ : 4 petites questions.</p>
+ ()=>`<p style="margin:0;color:var(--gold);font-size:13px;font-weight:600">Qui je suis</p><h2>Bienvenue dans le Cercle 🤍</h2>${BIO}`,
+ ()=>`<h2>Ta fiche de départ</h2><p style="opacity:.85">Ici, tu apprends les bases du business en ligne, une étape à la fois, même si tu pars de zéro. On commence par 4 petites questions.</p>
   <div class="fld"><label for="i-name">Ton prénom</label><input id="i-name" value="${esc(S.name||'')}" autocomplete="given-name"></div>
   <label class="chk"><input type="checkbox" id="i-age" ${S.adult?'checked':''}><span>J'ai 18 ans ou plus (le Cercle est réservé aux personnes majeures)</span></label>`,
  ()=>`<h2>Tu en es où ?</h2>${[['A','Je pars de zéro'],['B','J\'ai déjà posté un peu'],['C','J\'ai déjà essayé de vendre']].map(([k,l])=>`<button class="opt ${S.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}`,
@@ -415,13 +426,13 @@ const IN=[
  ()=>`<h2>Ton heure et ton objectif</h2><div class="fld"><label for="i-hour">Mon heure par jour, c'est…</label><input id="i-hour" value="${esc(S.hour||'')}" placeholder="le soir quand les enfants dorment"></div><div class="fld"><label for="i-goal">Mon objectif pour les 30 prochains jours</label><input id="i-goal" value="${esc(S.goal||'')}" placeholder="poster 12 vidéos"></div>`
 ];
 function intro(i){ist=i;$('intro').classList.add('on');
- $('introB').innerHTML=`<div class="pg">${IN.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>${IN[i]()}<p id="i-err" style="color:var(--gold);font-size:14px;min-height:20px;margin:6px 0"></p><div class="row" style="margin-top:6px">${i?'<button class="btn ghost" data-iback>Retour</button>':''}<button class="btn gold" data-inext>${i<IN.length-1?'Suivant':'C\'est parti'}</button></div>`;
+ $('introB').innerHTML=`<div class="pg">${IN.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>${IN[i]()}<p id="i-err" style="color:var(--gold);font-size:14px;min-height:20px;margin:6px 0"></p><div class="row" style="margin-top:6px">${i?'<button class="btn ghost" data-iback>Retour</button>':''}<button class="btn gold" data-inext>${i===0?'Je commence':i<IN.length-1?'Suivant':'C\'est parti'}</button></div>`;
  $('intro').scrollTop=0}
 function inext(){const err=t=>{$('i-err').textContent=t};
- if(ist===0){const n=$('i-name').value.trim();if(!n)return err('Écris ton prénom 🤍');if(!$('i-age').checked)return err('Le Cercle est réservé aux personnes majeures.');S.name=n;S.adult=1}
- if(ist===1&&!S.lvl)return err('Choisis une réponse.');
- if(ist===2){const w=$('i-why').value.trim();if(!w)return err('Même une phrase courte, c\'est parfait.');S.why=w}
- if(ist===3){S.hour=$('i-hour').value.trim();S.goal=$('i-goal').value.trim();if(!S.goal)return err('Un petit objectif suffit, ex. « poster 12 vidéos ».');S.done.depart=1;save();$('intro').classList.remove('on');sheet.classList.remove('on');all();toast('Ta fiche de départ est faite ⭐');return}
+ if(ist===1){const n=$('i-name').value.trim();if(!n)return err('Écris ton prénom 🤍');if(!$('i-age').checked)return err('Le Cercle est réservé aux personnes majeures.');S.name=n;S.adult=1}
+ if(ist===2&&!S.lvl)return err('Choisis une réponse.');
+ if(ist===3){const w=$('i-why').value.trim();if(!w)return err('Même une phrase courte, c\'est parfait.');S.why=w}
+ if(ist===4){S.hour=$('i-hour').value.trim();S.goal=$('i-goal').value.trim();if(!S.goal)return err('Un petit objectif suffit, ex. « poster 12 vidéos ».');S.done.depart=1;save();$('intro').classList.remove('on');sheet.classList.remove('on');all();toast('Ta fiche de départ est faite ⭐');return}
  save();intro(ist+1)}
 
 /* ---------- navigation ---------- */
@@ -439,7 +450,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,[da
  if(d.copy){copy(d.copy);return}
  if(d.finish){S.done[d.finish]=1;save();close();toast('Étape faite ⭐');return}
  if(d.post){const txt=d.post==='presente'?presentMsg():(S.f[d.post+':rep']||'').trim();if(!txt){toast('Écris d\'abord ta réponse 🤍');return}await copy(txt);window.open(TG,'_blank','noopener');return}
- if(d.lvl){S.lvl=d.lvl;save();intro(1);return}
+ if('bio' in d){open(`<div class="card dark" style="margin-top:8px"><p class="lab">Qui je suis</p><h2 style="color:var(--b)">Moi, c'est Moësha</h2>${BIO}</div>`);return}
+ if(d.lvl){S.lvl=d.lvl;save();intro(2);return}
  if('inext' in d){inext();return}
  if('iback' in d){intro(ist-1);return}
 });
