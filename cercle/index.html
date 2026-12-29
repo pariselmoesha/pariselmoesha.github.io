@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Cercle Liberté</title>
+<meta name="claude:search" content="Appli gratuite du Cercle Liberté : un parcours pas à pas pour apprendre les bases du business en ligne, avec des leçons, des fiches pratiques à remplir et une barre de progression. On coche chaque étape, on écrit ses réponses et on les partage dans le groupe. Style carnet premium marron et beige.">
+<meta name="theme-color" content="#2C1B14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le Cercle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C1B14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C9A27A' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: un carnet en cuir marron qu'on remplit pas à pas · PICTURE: l'anneau de progression · Cardo + Montserrat, marron, beige, or */
+:root{color-scheme:light;--d:#2C1B14;--d2:#3D271D;--b:#EFE5DA;--b2:#F8F2EB;--ink:#3B2418;--t:#8A6650;--gold:#C9A27A;--line:rgba(92,58,38,.16);--ok:#7A8F5B}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--b);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Cardo,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
+input,textarea{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}
+textarea{min-height:92px;resize:vertical}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 120px}
+.view{display:none}.view.on{display:block}.view.on>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.card{background:var(--b2);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
+.dark{background:var(--d);color:var(--b);border:0}
+.dark .lab{color:var(--gold)}
+.lab{font-size:13px;font-weight:600;color:var(--t);margin:0 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:999px;background:var(--d);color:var(--b);font-weight:600;padding:12px 18px;text-decoration:none;text-align:center}
+.btn.gold{background:var(--gold);color:var(--d)}
+.btn.ghost{background:transparent;border:1.5px solid var(--d);color:var(--d)}
+.dark .btn.ghost{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.muted{color:var(--t);font-size:14px}
+.small{font-size:13px;color:var(--t)}
+</style>
+
+<header id="top" style="background:var(--d);color:var(--b);padding:22px 18px 30px;border-radius:0 0 30px 30px">
+ <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;gap:18px">
+  <svg id="ring" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true" style="flex:none">
+   <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(239,229,218,.14)" stroke-width="9"/>
+   <circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="#C9A27A" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset .8s"/>
+   <text id="ringTxt" x="52" y="58" text-anchor="middle" font-family="Cardo,Georgia,serif" font-size="24" font-weight="700" fill="#EFE5DA">0 %</text>
+  </svg>
+  <div>
+   <p style="margin:0;color:var(--gold);font-size:13px;font-weight:600">Le Cercle Liberté</p>
+   <h1 id="hello" style="font-size:32px;margin:4px 0 6px">Bienvenue</h1>
+   <p id="sub" style="margin:0;font-size:14px;opacity:.85">Une étape à la fois.</p>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section id="v-home" class="view on">
+ <div id="nextCard" class="card dark" style="margin-top:-14px"></div>
+ <div id="whyCard"></div>
+ <div class="card">
+  <p class="lab">Tes fiches pratiques</p>
+  <h2 style="font-size:24px">Une vidéo t'a parlé ?</h2>
+  <p class="muted" style="margin:8px 0 14px">Chaque fiche porte le nom de la vidéo qui en parle. Tu la remplis ici, en 10 minutes.</p>
+  <button class="btn ghost" data-tab="fiches">Voir les fiches</button>
+ </div>
+ <div id="moreCard"></div>
+</section>
+
+<style>
+.step{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--t)}
+.done .dot{background:var(--gold);border-color:var(--gold);color:var(--d)}
+.step b{display:block;font-weight:600;font-size:15px}
+.step span{font-size:13px;color:var(--t)}
+.soon{opacity:.55}
+.grp{font-family:Cardo,Georgia,serif;font-size:22px;font-weight:700;margin:26px 0 4px}
+</style>
+<section id="v-parcours" class="view">
+ <div id="parcoursList"></div>
+</section>
+
+<style>
+.fiche{display:block;width:100%;text-align:left;background:var(--b2);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:10px 0}
+.fiche b{display:block;font-family:Cardo,Georgia,serif;font-size:20px;line-height:1.15}
+.fiche span{font-size:13px;color:var(--t)}
+.fiche.ok b::after{content:"  ✓";color:var(--ok);font-family:Montserrat,sans-serif;font-size:15px}
+</style>
+<section id="v-fiches" class="view">
+ <h2 style="font-size:30px;margin:24px 0 4px">Les fiches de mes vidéos</h2>
+ <p class="muted" style="margin:0 0 8px">Tu as commenté sous une vidéo ? Ta fiche est ici. Tes réponses restent sur ton téléphone.</p>
+ <div id="ficheList"></div>
+</section>
+
+<section id="v-groupe" class="view">
+ <h2 style="font-size:30px;margin:24px 0 4px">Le groupe</h2>
+ <p class="muted" style="margin:0">Ici, tu apprends. Dans le groupe Telegram, on discute.</p>
+ <div class="card">
+  <p class="lab">3 sujets, pas plus</p>
+  <p style="margin:0 0 10px"><b>📌 Commence ici</b> : mes messages importants et le lien de l'appli. Tu lis, tu n'écris pas.</p>
+  <p style="margin:0 0 10px"><b>💬 On discute</b> : tu te présentes, tu poses tes questions, tu postes tes réponses aux leçons. Les dates des lives sont épinglées en haut.</p>
+  <p style="margin:0 0 16px"><b>🏆 Victoires</b> : ta 1re vidéo, ton 1er commentaire, ta 1re vente. Même petites, on fête tout.</p>
+  <a class="btn" href="https://t.me/+iQdIZiEk91QxZDE0" target="_blank" rel="noopener">Ouvrir le groupe</a>
+ </div>
+ <div class="card">
+  <p class="lab">Les 4 règles du Cercle</p>
+  <ol style="margin:0;padding-left:20px">
+   <li>On s'entraide, on ne juge pas. Ici, tout le monde a commencé à zéro.</li>
+   <li>Pas de pub ni de lien vers tes offres sans m'en parler avant.</li>
+   <li>Personne ne t'écrira en privé pour te demander de l'argent de ma part. Si ça arrive, préviens-moi.</li>
+   <li>Le Cercle est réservé aux personnes majeures.</li>
+  </ol>
+ </div>
+ <div id="moreCard2"></div>
+</section>
+
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(44,27,20,.97);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav div{display:flex;max-width:560px;width:100%}
+nav button{flex:1;color:rgba(239,229,218,.6);font-size:12px;font-weight:600;padding:6px 0;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--gold)}
+nav svg{width:22px;height:22px}
+</style>
+<nav><div>
+ <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+ <button data-tab="parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Parcours</button>
+ <button data-tab="fiches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Fiches</button>
+ <button data-tab="groupe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg>Groupe</button>
+</div></nav>
+
+<style>
+.sheet{position:fixed;inset:0;background:var(--b);z-index:10;overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .wrap{padding-top:16px}
+.back{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--t);min-height:44px}
+.sheet h2{font-size:32px;margin:6px 0 6px}
+.sheet p{margin:0 0 12px}
+.sheet ul,.sheet ol{margin:0 0 14px;padding-left:22px}.sheet li{margin:4px 0}
+.ex{border-left:3px solid var(--gold);padding:8px 14px;margin:0 0 14px;font-family:Cardo,Georgia,serif;font-size:18px;font-style:italic}
+.fld{margin:0 0 14px}.fld label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.copybox{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:14px;margin:0 0 10px;white-space:pre-wrap}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 12px;align-items:center;margin:0 0 14px}
+.calc input{text-align:right}
+.res{font-family:Cardo,Georgia,serif;font-size:24px;font-weight:700;text-align:right}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:#8A6650;margin-top:2px}
+.kit{background:var(--d);color:var(--b);border-radius:18px;padding:16px 18px;margin:18px 0}
+.kit a{color:var(--gold);font-weight:600}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--d);color:var(--b);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true"><div class="wrap" id="sheetB"></div></div>
+
+<style>
+.intro{position:fixed;inset:0;background:var(--d);color:var(--b);z-index:20;overflow-y:auto;display:none}
+.intro.on{display:block}
+.intro .wrap{padding-top:40px}
+.intro h2{font-size:34px;margin:10px 0}
+.intro input,.intro textarea{background:var(--b2)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid rgba(239,229,218,.3);border-radius:16px;padding:14px 16px;margin:8px 0;color:var(--b)}
+.opt.on{border-color:var(--gold);background:rgba(201,162,122,.15)}
+.pg{display:flex;gap:6px;margin:0 0 18px}.pg i{flex:1;height:4px;border-radius:4px;background:rgba(239,229,218,.2)}.pg i.on{background:var(--gold)}
+</style>
+<div id="intro" class="intro"><div class="wrap" id="introB"></div></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+{
+const TG='https://t.me/+iQdIZiEk91QxZDE0';
+const NOTION='https://kaput-galley-27d.notion.site/Le-Cercle-Libert-Les-cours-42e4a41c49ae81f38feccebacf5a52cb';
+const KIT='https://shop.beacons.ai/empirebymoesha/81ac8a7d-88a9-4608-bb9e-7e0a7c7f5fd8';
+const CODE='https://codeliberte.neooria.com/a/moesha';
+const K='cercle.v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}
+S.done=S.done||{};S.f=S.f||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié 🤍');return true}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?'Copié 🤍':'Sélectionne le texte et copie-le');return ok}}
+
+/* ---------- contenu ---------- */
+const BASES=[
+ ['C\'est quoi un business en ligne ?','https://vm.tiktok.com/ZGd4PXc6x/'],
+ ['C\'est quoi le marketing digital ?','https://vm.tiktok.com/ZGd4PxL7k/'],
+ ['C\'est quoi un produit digital ?','https://vm.tiktok.com/ZGd4P9HfC/'],
+ ['10 produits digitaux que tu peux lancer','https://vm.tiktok.com/ZGd4Pbd83/'],
+ ['Combien il faut pour se lancer ?','https://vm.tiktok.com/ZGd4PWSkn/'],
+ ['De zéro à ta 1re vente : les 5 étapes','https://vm.tiktok.com/ZGd4P4FQR/'],
+ ['Comment l\'argent arrive sur ton compte','https://vm.tiktok.com/ZGd4avcwy/']
+];
+const LECONS=[
+ {id:'l1',t:'Pourquoi personne achète à une inconnue',v:'https://youtube.com/shorts/s0FeWBaR95U',d:'1 min 20',b:[
+  {p:'Gagner de l\'argent en ligne, c\'est pas une question de chance ni d\'algorithme. C\'est un chemin en <b>4 marches</b>, et on les monte dans l\'ordre :'},
+  {ol:['<b>Elle te voit</b> : tes vidéos arrivent sur son écran.','<b>Elle se reconnaît</b> : « elle parle de moi, de mes fins de mois ».','<b>Elle te fait confiance</b> : elle voit ta vraie vie, tes progrès, que tu dis la vérité.','<b>Elle sait comment acheter</b> : un mot à commenter, un message en privé, un lien.']},
+  {ex:'Pense à ta crème préférée : tu l\'as achetée parce que tu faisais confiance à la fille qui la montrait, pas à cause d\'une pub.'}],
+  x:'Regarde tes 5 dernières vidéos (ou, si t\'en as pas encore, ce que tu aimerais montrer). Pour chaque marche, réponds oui ou non. La 1re marche où tu réponds non, c\'est ta priorité.',
+  g:'La marche où je bloque : '},
+ {id:'l2',t:'Choisis UNE personne à aider',v:'https://youtube.com/shorts/it1GXHFxwgI',d:'1 min 20',b:[
+  {p:'Si tu parles à tout le monde, tu parles à personne. Même si t\'as encore rien à vendre, choisis dès maintenant à qui tu parles.'},
+  {p:'Le plus simple quand on débute : <b>ta personne, c\'est souvent toi, il y a un an.</b> Ça peut aussi être un étudiant avec un petit job, un papa qui veut un revenu en plus, une salariée qui veut quitter son CDI. L\'important, c\'est d\'en choisir UNE.'},
+  {ex:'« 3 astuces pour gagner de l\'argent en ligne », ça parle à personne. « T\'es maman, t\'as plus rien sur ton compte le 10 du mois, et t\'as que le soir quand les petits dorment ? » : là, elle s\'arrête.'},
+  {p:'<b>Les 4 questions :</b> où elle en est aujourd\'hui ? qu\'est-ce qu\'elle a déjà essayé ? qu\'est-ce qu\'elle se dit le soir ? qu\'est-ce qu\'elle veut vraiment ?'},
+  {p:'<b>Où trouver ses mots :</b> les commentaires sous les vidéos de business en ligne, les questions de tes copines, et ce que toi tu te disais avant.'}],
+  x:'Décris ta personne en 3 lignes, et donne-lui un prénom.',g:'Ma personne s\'appelle… et sa plus grande peur, c\'est : '},
+ {id:'l3',t:'Ce que tu proposes, en une phrase',v:'https://youtube.com/shorts/dg0gKV8IWso',d:'1 min 20',b:[
+  {p:'Même si t\'as encore rien à toi, tu dois savoir dire en une phrase qui tu aides et à quoi.'},
+  {ex:'« J\'aide ___ à ___, grâce à ___, sans ___. »'},
+  {p:'Le piège : « c\'est une formation avec 14 modules et des lives ». Ta personne veut savoir ce qui change dans SA vie, pas ce qu\'il y a dedans.'},
+  {p:'<b>Un seul lien</b> dans ta bio. <b>Le calcul qui rassure :</b> combien je veux gagner par mois ÷ ce que je touche par vente = le nombre de ventes qu\'il me faut. C\'est un calcul pour y voir clair, pas une promesse.'}],
+  x:'Écris ta phrase, puis vérifie : on la comprend en 5 secondes ? Elle parle d\'un résultat ? Ta personne utiliserait ces mots-là ?',g:'Ma phrase : '},
+ {id:'l4',t:'Les 3 vidéos à faire',v:'',b:[
+  {p:'Une vidéo de 30 secondes ne fait pas acheter une inconnue. Elle te fait découvrir. Il y a 3 sortes de vidéos :'},
+  {ol:['<b>« Elle se reconnaît »</b> : ta galère, ton avis, ton histoire. Tu ne vends rien, tu finis par une question.','<b>« Elle veut en savoir plus »</b> : un petit bout de ce que tu montres ailleurs, puis « je t\'explique tout dans… ».','<b>« Elle reste avec toi »</b> : ton groupe, ton live, ton petit guide.']},
+  {p:'<b>Sur une semaine :</b> 3 ou 4 vidéos « elle se reconnaît », 1 ou 2 « elle veut en savoir plus », et 1 rendez-vous « elle reste avec toi ». Et un seul mot-clé, toujours le même.'}],
+  x:'Écris 5 idées de vidéos « elle se reconnaît » et 2 idées « elle veut en savoir plus ».',g:'Une idée de vidéo où ma personne se dit « c\'est trop moi » : '},
+ {id:'l5',t:'Vendre sans forcer',v:'',b:[
+  {p:'Si t\'as peur de vendre, tant mieux : t\'auras pas besoin de forcer. Quand elle te fait confiance, c\'est elle qui vient te demander.'},
+  {p:'<b>Ta porte d\'entrée :</b> un mot-clé en commentaire, et tu lui écris en privé. En vocal si t\'es à l\'aise, c\'est plus chaleureux.'},
+  {ol:['« Tu en es où ? »','« Qu\'est-ce que tu voudrais que ça change pour toi ? »','« Qu\'est-ce qui t\'a bloquée jusqu\'ici ? »','Tu proposes, seulement si ça peut vraiment l\'aider. Sinon, tu lui dis franchement.']},
+  {p:'<b>Jamais :</b> harceler, relancer 5 fois, baisser ton prix pour convaincre. <b>Ton chiffre à suivre :</b> le nombre de conversations en privé par semaine, pas tes vues.'}],
+  x:'Choisis ton mot-clé et écris ton 1er message quand quelqu\'un le commente.',g:'Mon mot-clé et ma 1re phrase : '}
+];
+const SOON=['Ta bio et ton profil','Oser te montrer : ta 1re face cam','Les vidéos sans montrer ton visage','Ton 1er petit produit','Repérer les arnaques avant d\'acheter une formation','Lire tes stats simplement'];
+
+const FICHES=[
+ {id:'point-argent',t:'Ton point argent',src:'Pour toi si tu as commenté ARGENT',b:[
+  {p:'10 minutes, ce soir. Le chiffre fait peur, mais après, tu sais où t\'en es. Tes chiffres restent sur ton téléphone : personne d\'autre ne les voit.'},
+  {calc:1},
+  {chk:[['a1','Je coupe un abonnement que j\'utilise plus'],['a2','Je commence mon coussin de 100 € (3 € par jour, ou une vente Vinted par semaine)'],['a3','Chaque dimanche, j\'ajoute une ligne « gagné en ligne », même à 0']]},
+  {f:['deux','Ma 2e rentrée d\'argent, ce serait…','vendre ce qui dort chez moi, un petit guide, l\'UGC…']}],
+  kit:'Le Kit Liberté commence par ce point argent, puis t\'accompagne pendant 30 jours jusqu\'à ta 1re vente.'},
+ {id:'semaine',t:'Ta journée en 1 heure',src:'Vidéo « Combien de temps par jour, vraiment »',b:[
+  {p:'Il te faut pas 8 heures. Il te faut une heure, et un ordre précis :'},
+  {ol:['<b>20 minutes, tu crées</b> : une ou deux vidéos, ou tu avances sur ton produit.','<b>20 minutes, tu réponds</b> : chaque commentaire, chaque message.','<b>20 minutes, tu parles en privé</b> avec 3 personnes qui t\'ont écrit.']},
+  {ex:'Les vidéos t\'amènent des gens. Ce sont les conversations qui font les ventes. Si t\'as que 20 minutes ce soir, réponds à tes messages.'},
+  {p:'<b>Ta semaine :</b> le lundi, tu écris tes débuts de vidéos. Le mardi et le jeudi, tu filmes. Le mercredi et le vendredi, tu avances ton produit. Le samedi, tu racontes ta semaine en story. Le dimanche, tu fais ton point : abonnés gagnés, commentaires, conversations en privé.'},
+  {f:['heure','Mon heure, c\'est…','le soir quand les enfants dorment'],ff:['trois','Les 3 personnes à qui je réponds ce soir','']}],
+  kit:'Dans le Kit Liberté, ton plan de 30 jours te dit chaque soir quoi faire pendant ton heure.'},
+ {id:'ce-que-tu-sais',t:'Ce que tu sais déjà faire',src:'Vidéo « Ce que tu sais déjà faire peut devenir un produit »',b:[
+  {p:'T\'as déjà un produit en toi, tu le sais juste pas. Note 5 choses dans chaque case :'},
+  {f:['q1','5 choses qu\'on te demande souvent (« comment tu fais pour… ? »)','']},
+  {f:['q2','5 galères que t\'as réglées toute seule','un budget, un bébé qui dort enfin, un déménagement…']},
+  {f:['q3','5 trucs que tu fais sans effort, alors que les autres trouvent ça dur','']},
+  {p:'Garde l\'idée qui revient le plus, et finis cette phrase :'},
+  {ex:'« Je m\'en sors bien avec les courses pas chères, et ça pourrait aider les mamans à découvert dès le 10. »'},
+  {f:['phrase','Je m\'en sors bien avec ___, et ça pourrait aider ___','']}],
+  kit:'Le Kit Liberté transforme cette idée en vrai produit, jour par jour, pendant 30 jours.'},
+ {id:'formats',t:'Les 4 formats de petits produits',src:'Vidéo « 3 idées de petits produits faciles »',b:[
+  {p:'Tu sais quoi vendre, mais pas sous quelle forme ? Prends celui qui te ressemble :'},
+  {ul:['<b>Tu aimes écrire</b> : un petit guide PDF.','<b>Tu aimes organiser</b> : un planning à remplir.','<b>Tu vas droit au but</b> : une checklist.','<b>Tu aimes parler</b> : 3 ou 4 petites vidéos.']},
+  {ex:'Si tu peux pas le créer en une semaine, le soir, il est trop gros. Coupe-le en plus petit.'},
+  {p:'Ton 1er produit doit pas te rendre riche : il doit te donner ta 1re cliente et ta 1re preuve que ça marche.'},
+  {f:['format','Mon format','']}],
+  kit:'Le Kit Liberté a le modèle Canva tout prêt pour ton guide.'},
+ {id:'tester',t:'Tester ton idée avant de créer',src:'Vidéo « Tester avant de créer »',b:[
+  {p:'La pire erreur, c\'est de passer 3 semaines à créer un produit que personne veut. Avant de créer, tu testes :'},
+  {ol:['Une vidéo sur le <b>problème</b> (pas sur le produit), qui finit par la phrase ci-dessous.','Un sondage en story : « Tu galères avec ___ ? »','Tu notes les mots exacts des réponses : ce sont tes futures accroches.']},
+  {copy:'Si je crée un guide qui t\'aide à ___, ça t\'intéresse ? Commente OUI.'},
+  {p:'<b>Et mon message exact</b>, à envoyer à 10 personnes que tu connais :'},
+  {copy:'Coucou ! Je prépare un petit guide pour aider à ___. Ça t\'aiderait ? Dis-moi franchement 🤍'},
+  {p:'Tes 3 premières ventes viennent souvent de ton entourage. Les réponses peuvent mettre 2 ou 3 jours : pas de panique.'},
+  {f:['oui','Combien m\'ont dit oui, et leurs mots exacts','']}],
+  kit:'Dans le Kit Liberté, on fait ce test ensemble, jour par jour.'},
+ {id:'plan',t:'Le plan de ton guide en 5 parties',src:'Vidéo « Le plan en 5 parties »',b:[
+  {p:'Ton produit tient en 5 parties. Pas 15. Remplis les 5 cases, et tu as ton plan ce soir :'},
+  {f:['p1','1. Pourquoi tu galères (et c\'est pas ta faute)','']},
+  {f:['p2','2. La 1re chose à changer','']},
+  {f:['p3','3. La méthode, étape par étape','']},
+  {f:['p4','4. Un exemple concret : le tien','ta vraie semaine, tes vrais chiffres, ta vraie galère']},
+  {f:['p5','5. Ton plan pour commencer demain','']},
+  {ex:'Ton exemple à toi, personne d\'autre peut l\'écrire. C\'est ce qui rend ton produit unique, même si 100 personnes parlent du même sujet.'}],
+  kit:'Les prompts que j\'utilise pour écrire mon guide sont dans le Kit Liberté.'},
+ {id:'prix',t:'Le calcul de ton prix',src:'Vidéo « Ton prix, sans t\'excuser »',b:[
+  {p:'La plupart des débutantes vendent trop bas, par peur. Mes repères pour un 1er petit produit :'},
+  {ul:['Checklist ou planning : 7 à 12 €','Guide : 12 à 17 €','Petites vidéos : jusqu\'à 27 €']},
+  {p:'<b>La vraie question :</b> combien de temps ou d\'argent ça lui fait gagner ? Ton prix doit paraître petit à côté.'},
+  {f:['gain','Ce que mon produit lui fait gagner','30 € de courses la 1re semaine'],ff:['monprix','Mon prix','']},
+  {p:'<b>Comment tu l\'annonces :</b>'},
+  {copy:'Il est à ___ €. Tu veux le lien ?'},
+  {p:'Et tu te tais. Pas de « je sais, c\'est un peu cher ».'}],
+  kit:'Dans le Kit Liberté, je te montre comment créer ta boutique Beacons et y mettre ton prix.'},
+ {id:'testeuses',t:'Trouver tes testeuses',src:'Vidéo « Tes premiers avis avant même de vendre »',b:[
+  {p:'Tes premiers avis arrivent avant ta 1re vente. Choisis 1 ou 2 personnes qui ont VRAIMENT le problème : une copine, une abonnée qui a commenté OUI.'},
+  {copy:'Coucou ! J\'ai créé un petit guide sur ___ et tu m\'avais dit que tu galérais avec ça. Je te l\'offre si tu me dis franchement ce que t\'en penses. Ça te dit ?'},
+  {p:'<b>Après, tu lui poses 2 questions :</b>'},
+  {ul:['« Qu\'est-ce qui a changé pour toi ? » : c\'est ta preuve.','« Tu le conseillerais à qui ? » : ça te dit à qui vendre ensuite.']},
+  {p:'Garde les vraies captures de ses messages. Jamais de texte retapé.'},
+  {f:['qui','Mes 2 testeuses','']}],
+  kit:'Dans le Kit Liberté, ton plan de 30 jours t\'emmène de ton idée jusqu\'à ta 1re vente, avec tes premières preuves.'},
+ {id:'cadeau',t:'Le cadeau gratuit qui fait vendre',src:'Vidéo « Le cadeau gratuit qui fait vendre »',b:[
+  {p:'Le meilleur moyen de vendre ton produit, c\'est d\'en donner un petit bout gratuitement :'},
+  {ol:['Prends UNE petite partie de ton produit, la plus utile tout de suite.','Fais-en une seule page, qui règle un tout petit problème en 5 minutes.','Tu la donnes à celles qui commentent ton mot-clé.']},
+  {ex:'Mon cadeau à moi, c\'est la fiche « Ton point argent » : une page, 10 minutes, et elle mène au Kit.'},
+  {p:'À la fin de ton cadeau, une seule phrase :'},
+  {copy:'Tu veux toute la méthode ? C\'est dans ___.'},
+  {f:['moncadeau','Mon cadeau, ce serait…','']}],
+  kit:'Le Kit Liberté t\'aide à créer ton cadeau et ton produit, et à les relier.'},
+ {id:'objections',t:'Répondre aux objections',src:'Vidéo « Proposer sans être gênée »',b:[
+  {p:'Une peur, c\'est pas un non. C\'est une question. Voilà quoi répondre, sans forcer :'},
+  {ul:['<b>« C\'est trop cher »</b> : « Je comprends. C\'est une question d\'argent, ou de savoir si ça va marcher pour toi ? »','<b>« J\'y arriverai pas »</b> : l\'exemple de ta testeuse, et « tu as déjà fait le plus dur : en parler ».','<b>« C\'est pas le moment »</b> : « Ce serait quand, le bon moment pour toi ? » Et tu respectes.']},
+  {p:'<b>La question qui marche pour tout :</b>'},
+  {copy:'Qu\'est-ce qui te fait hésiter ?'},
+  {p:'Tu écoutes, et tu réponds à SA peur. Si c\'est pas pour elle, tu lui dis franchement : elle reviendra, parce que t\'as été honnête.'},
+  {f:['peur','L\'objection qui me fait le plus peur, et ma réponse','']}],
+  kit:'Le Kit Liberté a un prompt Claude qui t\'aide à répondre à chaque peur, avec tes mots.'}
+];
+
+/* ---------- progression ---------- */
+const STEPS=[
+ {id:'video',t:'Regarde ma vidéo de bienvenue',s:'2 minutes, avant tout le reste'},
+ {id:'depart',t:'Remplis ta fiche de départ',s:'ton pourquoi, ton heure, ton objectif'},
+ {id:'presente',t:'Présente-toi dans le groupe',s:'je t\'ai préparé le message'},
+ ...BASES.map((b,i)=>({id:'b'+i,t:b[0],s:'Les bases · vidéo '+(i+1)+' sur 7'})),
+ ...LECONS.map((l,i)=>({id:l.id,t:'Leçon '+(i+1)+' · '+l.t,s:'leçon + petit exercice'}))
+];
+const nDone=()=>STEPS.filter(s=>S.done[s.id]).length;
+const nextStep=()=>STEPS.find(s=>!S.done[s.id]);
+
+function header(){
+ const p=Math.round(nDone()/STEPS.length*100);
+ $('ringArc').style.strokeDashoffset=276.5*(1-p/100);
+ $('ringTxt').textContent=p+' %';
+ $('hello').textContent=S.name?'Coucou '+S.name:'Bienvenue';
+ $('sub').textContent=nDone()+' étape'+(nDone()>1?'s':'')+' sur '+STEPS.length+'. Une à la fois.';
+}
+const MORE=`<div class="card"><p class="lab">Tu veux aller plus loin ?</p><h2 style="font-size:24px;margin:0 0 8px">Quand tu seras prête</h2>
+<p class="muted" style="margin:0 0 10px">Ici, je te donne les bases gratuitement. Avant de choisir, réponds honnêtement : je suis prête à y mettre une heure par jour, je sais que ce n'est pas de l'argent facile, j'ai un petit budget pour me former.</p>
+<p style="margin:0 0 10px"><b>🐆 Le Kit Liberté</b> : de zéro à ta 1re vente en 30 jours, dans une appli, jour par jour. 27 € (prix de lancement).</p>
+<a class="btn" href="${KIT}" target="_blank" rel="noopener" style="margin:0 0 14px">Je commence avec le Kit</a>
+<p style="margin:0 0 10px"><b>🔑 Code Liberté, avec mon accompagnement</b> : la formation que je recommande pour apprendre à vendre en ligne de A à Z. 497 €, en 1 ou 3 fois. <i>Collaboration commerciale · lien affilié.</i> Des questions ? Écris-moi LIBERTÉ en privé.</p>
+<a class="btn ghost" href="${CODE}" target="_blank" rel="noopener">Voir Code Liberté</a>
+<p class="small" style="margin:12px 0 0">Mes résultats sont personnels et ne sont pas une garantie de revenus.</p></div>`;
+
+function home(){
+ const n=nextStep();
+ $('nextCard').innerHTML=n?`<p class="lab">Ta prochaine étape</p><h2 style="font-size:26px;margin:0 0 6px">${esc(n.t)}</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">${esc(n.s)}</p><button class="btn gold" data-step="${n.id}">J'y vais</button>`
+  :`<p class="lab">Bravo 🤍</p><h2 style="font-size:26px;margin:0 0 6px">T'as fini tout le parcours.</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">Poste-le dans « Victoires », tu le mérites. Une nouvelle leçon arrive bientôt.</p><a class="btn gold" href="${TG}" target="_blank" rel="noopener">Ouvrir le groupe</a>`;
+ $('whyCard').innerHTML=S.why?`<div class="card"><p class="lab">Ton pourquoi</p><p class="serif" style="font-size:21px;font-style:italic;margin:0">« ${esc(S.why)} »</p><p class="small" style="margin:10px 0 0">Les jours où t'as la flemme, relis cette phrase.</p></div>`:'';
+ $('moreCard').innerHTML=MORE;$('moreCard2').innerHTML=MORE;
+}
+function parcours(){
+ const row=s=>`<button class="step ${S.done[s.id]?'done':''}" data-step="${s.id}"><span class="dot">${S.done[s.id]?'✓':''}</span><span><b>${esc(s.t)}</b><span>${esc(s.s)}</span></span></button>`;
+ $('parcoursList').innerHTML=
+  `<p class="grp">⭐ Commence ici</p><div class="card" style="padding:6px 16px">${STEPS.slice(0,3).map(row).join('')}</div>`+
+  `<p class="grp">📚 Les bases</p><p class="muted" style="margin:0">Si tu pars vraiment de zéro, regarde ces 7 vidéos dans l'ordre.</p><div class="card" style="padding:6px 16px">${STEPS.slice(3,10).map(row).join('')}</div>`+
+  `<p class="grp">✏️ Les leçons</p><p class="muted" style="margin:0">Une par jour, c'est parfait. Chaque leçon a son petit exercice.</p><div class="card" style="padding:6px 16px">${STEPS.slice(10).map(row).join('')}${SOON.map((t,i)=>`<div class="step soon"><span class="dot">${i+6}</span><span><b>Leçon ${i+6} · ${esc(t)}</b><span>bientôt</span></span></div>`).join('')}</div>`;
+}
+function fiches(){
+ $('ficheList').innerHTML=FICHES.map(f=>`<button class="fiche ${S.f[f.id+':v']?'ok':''}" data-fiche="${f.id}"><b>${esc(f.t)}</b><span>${esc(f.src)}</span></button>`).join('');
+}
+function all(){header();home();parcours();fiches()}
+
+/* ---------- feuilles ---------- */
+const sheet=$('sheet');let back='';
+function open(html){$('sheetB').innerHTML=`<button class="back" data-close>‹ Retour</button>`+html;sheet.classList.add('on');sheet.scrollTop=0}
+function close(){sheet.classList.remove('on');if(location.hash)history.replaceState(null,'',location.pathname+location.search);all()}
+const fv=k=>esc(S.f[k]||'');
+function blocks(B,pre){return B.map(x=>{
+ if(x.p)return `<p>${x.p}</p>`;
+ if(x.ex)return `<p class="ex">${esc(x.ex)}</p>`;
+ if(x.ol)return `<ol>${x.ol.map(i=>`<li>${i}</li>`).join('')}</ol>`;
+ if(x.ul)return `<ul>${x.ul.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+ if(x.copy)return `<div class="copybox">${esc(x.copy)}</div><button class="btn ghost" data-copy="${esc(x.copy)}" style="margin:0 0 16px">Copier</button>`;
+ if(x.chk)return x.chk.map(([k,l])=>`<label class="chk"><input type="checkbox" data-k="${pre}:${k}" ${S.f[pre+':'+k]?'checked':''}><span>${esc(l)}</span></label>`).join('');
+ if(x.calc){const r=(k,l,h)=>`<label for="c-${k}">${l}<br><span class="small">${h}</span></label><input id="c-${k}" inputmode="numeric" data-k="${pre}:${k}" data-calc value="${fv(pre+':'+k)}" placeholder="0 €">`;
+  return `<div class="calc">${r('in','Ce qui rentre ce mois','salaire, aides, pension…')}${r('fix','Ce qui sort de fixe','loyer, factures, abonnements, crédits')}<span><b>Ce qu'il te reste après tes factures</b><br><span class="small">le seul chiffre à regarder avant le 5</span></span><span class="res" id="r1">0 €</span>${r('var','La vie du mois','courses, essence, enfants…')}<span><b>À la fin du mois</b></span><span class="res" id="r2">0 €</span></div><p id="rmsg" class="ex" style="display:none"></p>`}
+ const fl=f=>f?`<div class="fld"><label for="f-${f[0]}">${esc(f[1])}</label><textarea id="f-${f[0]}" data-k="${pre}:${f[0]}" placeholder="${esc(f[2])}" rows="3">${fv(pre+':'+f[0])}</textarea></div>`:'';
+ if(x.f)return fl(x.f)+fl(x.ff);
+ return ''}).join('')}
+function calc(){const g=k=>parseFloat(String(S.f['point-argent:'+k]||'').replace(',','.').replace(/[^\d.-]/g,''))||0;
+ const a=g('in')-g('fix'),b=a-g('var'),r1=$('r1');if(!r1)return;
+ const e=n=>Math.round(n).toLocaleString('fr-FR')+' €';r1.textContent=e(a);$('r2').textContent=e(b);
+ const m=$('rmsg');if(!g('in')){m.style.display='none';return}m.style.display='block';
+ m.textContent=a<100?'T\'es pas nulle. T\'as juste pas assez de rentrées. Et ça, ça se règle pas en coupant le café : ça se règle avec une 2e rentrée d\'argent.':'Tu sais où t\'en es, c\'est déjà énorme. Maintenant, on fait grossir la ligne « gagné en ligne ».'}
+function openFiche(id){const f=FICHES.find(x=>x.id===id);if(!f)return;
+ open(`<p class="lab">${esc(f.src)}</p><h2>${esc(f.t)}</h2>${blocks(f.b,f.id)}<div class="kit">${esc(f.kit)} <a href="${KIT}" target="_blank" rel="noopener">Voir le Kit Liberté</a></div><button class="btn" data-close>J'ai fini ma fiche</button>`);
+ S.f[f.id+':v']=1;save();calc();history.replaceState(null,'','#'+id)}
+function openLecon(l,i){
+ open(`<p class="lab">Leçon ${i+1}</p><h2>${esc(l.t)}</h2>
+ ${l.v?`<a class="btn" href="${l.v}" target="_blank" rel="noopener" style="margin:10px 0 18px">▶ Regarde la leçon en vidéo (${l.d})</a>`:`<p class="small">🎥 La vidéo arrive bientôt. Le texte suffit pour faire l'exercice.</p>`}
+ ${blocks(l.b,l.id)}
+ <div class="card"><p class="lab">✏️ Ton exercice</p><p>${esc(l.x)}</p><textarea id="f-${l.id}" data-k="${l.id}:rep" rows="5" placeholder="Écris ici. Ça reste sur ton téléphone.">${fv(l.id+':rep')}</textarea>
+ <p class="small" style="margin:12px 0 8px">Puis poste ta réponse dans « On discute ». Je lis tout.</p>
+ <button class="btn gold" data-post="${l.id}">Copier ma réponse et ouvrir le groupe</button></div>
+ <p class="small">Tu préfères le cahier à imprimer ? <a href="${NOTION}" target="_blank" rel="noopener">Il est sur la page des cours</a>.</p>
+ <button class="btn" data-finish="${l.id}" style="margin-top:14px">${S.done[l.id]?'Leçon faite ✓':'J\'ai fini cette leçon'}</button>`);
+ history.replaceState(null,'','#lecon-'+(i+1))}
+function presentMsg(){const L={A:'je pars de zéro',B:'j\'ai déjà posté un peu',C:'j\'ai déjà essayé de vendre'};
+ return `Coucou tout le monde ! Moi c'est ${S.name||'___'}. Où j'en suis : ${L[S.lvl]||'___'}. Je fais ça pour : ${S.why||'___'}. Mon objectif pour les 30 prochains jours : ${S.goal||'___'} 🤍`}
+function openStep(id){
+ if(id==='video'){open(`<p class="lab">Commence ici</p><h2>Ma vidéo de bienvenue</h2><p>2 minutes. Je t'explique comment le Cercle marche, et par où commencer.</p><a class="btn" href="https://youtube.com/shorts/zm48IiqIDUw" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder la vidéo</a><button class="btn ghost" data-finish="video">C'est fait</button>`);return}
+ if(id==='depart'){intro(0);return}
+ if(id==='presente'){const m=presentMsg();open(`<p class="lab">Commence ici</p><h2>Présente-toi</h2><p>Pas besoin de vidéo, un petit message écrit, c'est parfait. Je te l'ai préparé avec tes réponses :</p><div class="copybox">${esc(m)}</div><button class="btn gold" data-post="presente" style="margin:0 0 12px">Copier et ouvrir le groupe</button><p class="small">Colle-le dans « On discute ».</p><button class="btn ghost" data-finish="presente">C'est fait</button>`);return}
+ if(id[0]==='b'){const i=+id.slice(1),b=BASES[i];open(`<p class="lab">Les bases · vidéo ${i+1} sur 7</p><h2>${esc(b[0])}</h2><p>Une petite vidéo, et tu coches.</p><a class="btn" href="${b[1]}" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder sur TikTok</a><button class="btn ghost" data-finish="${id}">C'est vu</button>`);return}
+ const i=LECONS.findIndex(l=>l.id===id);if(i>-1)openLecon(LECONS[i],i)}
+
+/* ---------- fiche de départ (intro) ---------- */
+let ist=0;
+const IN=[
+ ()=>`<h2>Bienvenue dans le Cercle 🤍</h2><p style="opacity:.85">Ici, tu apprends les bases du business en ligne, une étape à la fois, même si tu pars de zéro. On commence par ta fiche de départ : 4 petites questions.</p>
+  <div class="fld"><label for="i-name">Ton prénom</label><input id="i-name" value="${esc(S.name||'')}" autocomplete="given-name"></div>
+  <label class="chk"><input type="checkbox" id="i-age" ${S.adult?'checked':''}><span>J'ai 18 ans ou plus (le Cercle est réservé aux personnes majeures)</span></label>`,
+ ()=>`<h2>Tu en es où ?</h2>${[['A','Je pars de zéro'],['B','J\'ai déjà posté un peu'],['C','J\'ai déjà essayé de vendre']].map(([k,l])=>`<button class="opt ${S.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}`,
+ ()=>`<h2>Ton pourquoi</h2><p style="opacity:.85">Pour qui tu fais ça ? C'est cette phrase qui te fera tenir les jours où t'as la flemme.</p><p class="ex" style="color:var(--b)">« Ne plus dire non à mes enfants à la caisse. Ne plus pleurer le soir en cherchant des solutions. » · Moësha</p><div class="fld"><label for="i-why">Mon pourquoi</label><textarea id="i-why" rows="3">${esc(S.why||'')}</textarea></div>`,
+ ()=>`<h2>Ton heure et ton objectif</h2><div class="fld"><label for="i-hour">Mon heure par jour, c'est…</label><input id="i-hour" value="${esc(S.hour||'')}" placeholder="le soir quand les enfants dorment"></div><div class="fld"><label for="i-goal">Mon objectif pour les 30 prochains jours</label><input id="i-goal" value="${esc(S.goal||'')}" placeholder="poster 12 vidéos"></div>`
+];
+function intro(i){ist=i;$('intro').classList.add('on');
+ $('introB').innerHTML=`<div class="pg">${IN.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>${IN[i]()}<p id="i-err" style="color:var(--gold);font-size:14px;min-height:20px;margin:6px 0"></p><div class="row" style="margin-top:6px">${i?'<button class="btn ghost" data-iback>Retour</button>':''}<button class="btn gold" data-inext>${i<IN.length-1?'Suivant':'C\'est parti'}</button></div>`;
+ $('intro').scrollTop=0}
+function inext(){const err=t=>{$('i-err').textContent=t};
+ if(ist===0){const n=$('i-name').value.trim();if(!n)return err('Écris ton prénom 🤍');if(!$('i-age').checked)return err('Le Cercle est réservé aux personnes majeures.');S.name=n;S.adult=1}
+ if(ist===1&&!S.lvl)return err('Choisis une réponse.');
+ if(ist===2){const w=$('i-why').value.trim();if(!w)return err('Même une phrase courte, c\'est parfait.');S.why=w}
+ if(ist===3){S.hour=$('i-hour').value.trim();S.goal=$('i-goal').value.trim();if(!S.goal)return err('Un petit objectif suffit, ex. « poster 12 vidéos ».');S.done.depart=1;save();$('intro').classList.remove('on');sheet.classList.remove('on');all();toast('Ta fiche de départ est faite ⭐');return}
+ save();intro(ist+1)}
+
+/* ---------- navigation ---------- */
+function tab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);if(!h)return;
+ if(FICHES.some(f=>f.id===h)){tab('fiches');openFiche(h)}
+ else if(/^lecon-[1-5]$/.test(h)){tab('parcours');const i=+h.slice(6)-1;openLecon(LECONS[i],i)}
+ else if(['parcours','fiches','groupe'].includes(h))tab(h)}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+ if(d.tab){tab(d.tab);return}
+ if('close' in d){close();return}
+ if(d.step){openStep(d.step);return}
+ if(d.fiche){openFiche(d.fiche);return}
+ if(d.copy){copy(d.copy);return}
+ if(d.finish){S.done[d.finish]=1;save();close();toast('Étape faite ⭐');return}
+ if(d.post){const txt=d.post==='presente'?presentMsg():(S.f[d.post+':rep']||'').trim();if(!txt){toast('Écris d\'abord ta réponse 🤍');return}await copy(txt);window.open(TG,'_blank','noopener');return}
+ if(d.lvl){S.lvl=d.lvl;save();intro(1);return}
+ if('inext' in d){inext();return}
+ if('iback' in d){intro(ist-1);return}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;
+ S.f[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();if('calc' in e.target.dataset)calc()});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&e.target.type==='checkbox'){S.f[k]=e.target.checked;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
+addEventListener('hashchange',route);
+
+all();
+if(!S.done.depart&&!location.hash)intro(0);else route();
+}
+</script>
+</body>
+</html>
