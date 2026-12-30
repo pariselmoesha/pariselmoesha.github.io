@@ -176,6 +176,11 @@ nav svg{width:22px;height:22px}
 <div id="toast" class="toast" role="status"></div>
 
 <script>
+/* mise à jour auto : si une version plus récente existe, on la charge */
+const APPV='2026-12-30b';
+try{if(!sessionStorage.getItem('upd'+APPV)){fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){sessionStorage.setItem('upd'+APPV,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(()=>{})}}catch(e){}
+</script>
+<script>
 {
 const TG='https://t.me/+iQdIZiEk91QxZDE0';
 const NOTION='https://kaput-galley-27d.notion.site/Le-Cercle-Libert-Les-cours-42e4a41c49ae81f38feccebacf5a52cb';
