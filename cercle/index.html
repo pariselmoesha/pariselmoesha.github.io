@@ -320,6 +320,7 @@ const FICHES=[
 const STEPS=[
  {id:'video',t:'Regarde ma vidéo de bienvenue',s:'2 minutes, avant tout le reste'},
  {id:'depart',t:'Remplis ta fiche de départ',s:'ton pourquoi, ton heure, ton objectif'},
+ {id:'groupe',t:'Rejoins le groupe Telegram',s:'c\'est là qu\'on avance ensemble'},
  {id:'presente',t:'Présente-toi dans le groupe',s:'je t\'ai préparé le message'},
  ...BASES.map((b,i)=>({id:'b'+i,t:b[0],s:'Les bases · vidéo '+(i+1)+' sur 7'})),
  ...LECONS.map((l,i)=>({id:l.id,t:'Leçon '+(i+1)+' · '+l.t,s:'leçon + petit exercice'}))
@@ -352,9 +353,9 @@ function home(){
 function parcours(){
  const row=s=>`<button class="step ${S.done[s.id]?'done':''}" data-step="${s.id}"><span class="dot">${S.done[s.id]?'✓':''}</span><span><b>${esc(s.t)}</b><span>${esc(s.s)}</span></span></button>`;
  $('parcoursList').innerHTML=
-  `<p class="grp">⭐ Commence ici</p><div class="card" style="padding:6px 16px">${STEPS.slice(0,3).map(row).join('')}</div>`+
-  `<p class="grp">📚 Les bases</p><p class="muted" style="margin:0">Si tu pars vraiment de zéro, regarde ces 7 vidéos dans l'ordre.</p><div class="card" style="padding:6px 16px">${STEPS.slice(3,10).map(row).join('')}</div>`+
-  `<p class="grp">✏️ Les leçons</p><p class="muted" style="margin:0">Une par jour, c'est parfait. Chaque leçon a son petit exercice.</p><div class="card" style="padding:6px 16px">${STEPS.slice(10).map(row).join('')}${SOON.map((t,i)=>`<div class="step soon"><span class="dot">${i+6}</span><span><b>Leçon ${i+6} · ${esc(t)}</b><span>bientôt</span></span></div>`).join('')}</div>`;
+  `<p class="grp">⭐ Commence ici</p><div class="card" style="padding:6px 16px">${STEPS.slice(0,4).map(row).join('')}</div>`+
+  `<p class="grp">📚 Les bases</p><p class="muted" style="margin:0">Si tu pars vraiment de zéro, regarde ces 7 vidéos dans l'ordre.</p><div class="card" style="padding:6px 16px">${STEPS.slice(4,11).map(row).join('')}</div>`+
+  `<p class="grp">✏️ Les leçons</p><p class="muted" style="margin:0">Une par jour, c'est parfait. Chaque leçon a son petit exercice.</p><div class="card" style="padding:6px 16px">${STEPS.slice(11).map(row).join('')}${SOON.map((t,i)=>`<div class="step soon"><span class="dot">${i+6}</span><span><b>Leçon ${i+6} · ${esc(t)}</b><span>bientôt</span></span></div>`).join('')}</div>`;
 }
 function fiches(){
  $('ficheList').innerHTML=FICHES.map(f=>`<button class="fiche ${S.f[f.id+':v']?'ok':''}" data-fiche="${f.id}"><b>${esc(f.t)}</b><span>${esc(f.src)}</span></button>`).join('');
@@ -401,6 +402,7 @@ function presentMsg(){const L={A:'je pars de zéro',B:'j\'ai déjà posté un pe
 function openStep(id){
  if(id==='video'){open(`<p class="lab">Commence ici</p><h2>Ma vidéo de bienvenue</h2><p>2 minutes. Je t'explique comment le Cercle marche, et par où commencer.</p><a class="btn" href="https://youtube.com/shorts/zm48IiqIDUw" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder la vidéo</a><button class="btn ghost" data-finish="video">C'est fait</button>`);return}
  if(id==='depart'){intro(1);return}
+ if(id==='groupe'){open(`<p class="lab">Commence ici</p><h2>Rejoins le groupe 🤍</h2><p>L'appli, c'est pour apprendre. Le groupe Telegram, c'est pour avancer ensemble : tu te présentes, tu poses tes questions, tu postes tes réponses aux leçons, et tu ne rates aucun live.</p><p>C'est gratuit. Si t'as pas encore Telegram, ton téléphone te propose de l'installer : c'est rapide, puis tu reviens sur ce bouton.</p><a class="btn gold" href="${TG}" target="_blank" rel="noopener" style="margin:6px 0 12px" data-joined>Rejoindre le groupe</a><button class="btn ghost" data-finish="groupe">C'est fait, je suis dedans</button>`);return}
  if(id==='presente'){const m=presentMsg();open(`<p class="lab">Commence ici</p><h2>Présente-toi</h2><p>Pas besoin de vidéo, un petit message écrit, c'est parfait. Je te l'ai préparé avec tes réponses :</p><div class="copybox">${esc(m)}</div><button class="btn gold" data-post="presente" style="margin:0 0 12px">Copier et ouvrir le groupe</button><p class="small">Colle-le dans « On discute ».</p><button class="btn ghost" data-finish="presente">C'est fait</button>`);return}
  if(id[0]==='b'){const i=+id.slice(1),b=BASES[i];open(`<p class="lab">Les bases · vidéo ${i+1} sur 7</p><h2>${esc(b[0])}</h2><p>Une petite vidéo, et tu coches.</p><a class="btn" href="${b[1]}" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Regarder sur TikTok</a><button class="btn ghost" data-finish="${id}">C'est vu</button>`);return}
  const i=LECONS.findIndex(l=>l.id===id);if(i>-1)openLecon(LECONS[i],i)}
@@ -436,7 +438,7 @@ function inext(){const err=t=>{$('i-err').textContent=t};
  if(ist===1){const n=$('i-name').value.trim();if(!n)return err('Écris ton prénom 🤍');if(!$('i-age').checked)return err('Le Cercle est réservé aux personnes majeures.');S.name=n;S.adult=1}
  if(ist===2&&!S.lvl)return err('Choisis une réponse.');
  if(ist===3){const w=$('i-why').value.trim();if(!w)return err('Même une phrase courte, c\'est parfait.');S.why=w}
- if(ist===4){S.hour=$('i-hour').value.trim();S.goal=$('i-goal').value.trim();if(!S.goal)return err('Un petit objectif suffit, ex. « poster 12 vidéos ».');S.done.depart=1;save();$('intro').classList.remove('on');sheet.classList.remove('on');all();toast('Ta fiche de départ est faite ⭐');return}
+ if(ist===4){S.hour=$('i-hour').value.trim();S.goal=$('i-goal').value.trim();if(!S.goal)return err('Un petit objectif suffit, ex. « poster 12 vidéos ».');S.done.depart=1;save();$('intro').classList.remove('on');all();toast('Ta fiche de départ est faite ⭐');openStep('groupe');return}
  save();intro(ist+1)}
 
 /* ---------- navigation ---------- */
@@ -446,7 +448,7 @@ function route(){const h=location.hash.slice(1);if(!h)return;
  else if(/^lecon-[1-5]$/.test(h)){tab('parcours');const i=+h.slice(6)-1;openLecon(LECONS[i],i)}
  else if(['parcours','fiches','groupe'].includes(h))tab(h)}
 
-document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{if(e.target.closest('[data-joined]')){S.done.groupe=1;save()}const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
  if(d.tab){tab(d.tab);return}
  if('close' in d){close();return}
  if(d.step){openStep(d.step);return}
