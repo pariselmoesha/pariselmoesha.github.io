@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Le Cercle">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C1B14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C9A27A' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +73,7 @@ a{color:inherit}
   <button class="btn ghost" data-tab="fiches">Voir les fiches</button>
  </div>
  <div class="card"><p class="lab">💌 Par mail</p><p style="margin:0 0 12px">Laisse ton prénom et ton mail pour recevoir mes conseils et les nouveautés du Cercle.</p><a class="btn ghost" href="https://beacons.ai/empirebymoesha/guidesdigitaux" target="_blank" rel="noopener">Je laisse mon mail</a></div>
+ <div id="instCard"></div>
  <div id="moreCard"></div>
 </section>
 
@@ -177,7 +179,7 @@ nav svg{width:22px;height:22px}
 
 <script>
 /* mise à jour auto : si une version plus récente existe, on la charge */
-const APPV='2026-12-30d';
+const APPV='2026-12-30e';
 try{if(!sessionStorage.getItem('upd'+APPV)){fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){sessionStorage.setItem('upd'+APPV,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(()=>{})}}catch(e){}
 </script>
 <script>
@@ -193,8 +195,14 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+function copyNow(txt){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();if(!ok)copy(txt);else toast('Copié 🤍 Colle-le dans « On discute »')}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié 🤍');return true}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?'Copié 🤍':'Sélectionne le texte et copie-le');return ok}}
 
+/* ---------- garder l'appli ---------- */
+const ALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const INAPP=/Instagram|FBAN|FBAV|musical_ly|TikTok|Bytedance/i.test(navigator.userAgent);
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const HOW=INAPP?`Tu es dans TikTok ou Instagram : touche les <b>3 points</b> en haut, puis « Ouvrir dans le navigateur ». Ensuite, ajoute le Cercle à ton écran d'accueil.`:APPLE?`Dans Safari, touche le bouton <b>Partager</b> (le carré avec la flèche), puis « Sur l'écran d'accueil ».`:`Dans Chrome, touche les <b>3 points</b> en haut, puis « Ajouter à l'écran d'accueil ».`;
 /* ---------- contenu ---------- */
 const BASES=[
  ['C\'est quoi un business en ligne ?','https://vm.tiktok.com/ZGd4PXc6x/'],
@@ -324,7 +332,7 @@ const FICHES=[
 
 /* ---------- progression ---------- */
 const STEPS=[
- {id:'video',t:'Regarde ma vidéo de bienvenue',s:'2 minutes, avant tout le reste'},
+ {id:'video',t:'Regarde ma vidéo de bienvenue',s:'2 minutes pour comprendre comment ça marche'},
  {id:'depart',t:'Remplis ta fiche de départ',s:'ton pourquoi, ton heure, ton objectif'},
  {id:'groupe',t:'Rejoins le groupe Telegram',s:'c\'est là qu\'on avance ensemble'},
  {id:'presente',t:'Présente-toi dans le groupe',s:'je t\'ai préparé le message'},
@@ -354,6 +362,7 @@ function home(){
  $('nextCard').innerHTML=n?`<p class="lab">Ta prochaine étape</p><h2 style="font-size:26px;margin:0 0 6px">${esc(n.t)}</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">${esc(n.s)}</p><button class="btn gold" data-step="${n.id}">J'y vais</button>`
   :`<p class="lab">Bravo 🤍</p><h2 style="font-size:26px;margin:0 0 6px">T'as fini tout le parcours.</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">Poste-le dans « Victoires », tu le mérites. Une nouvelle leçon arrive bientôt.</p><a class="btn gold" href="${TG}" target="_blank" rel="noopener">Ouvrir le groupe</a>`;
  $('whyCard').innerHTML=S.why?`<div class="card"><p class="lab">Ton pourquoi</p><p class="serif" style="font-size:21px;font-style:italic;margin:0">« ${esc(S.why)} »</p><p class="small" style="margin:10px 0 0">Les jours où t'as la flemme, relis cette phrase.</p></div>`:'';
+ $('instCard').innerHTML=ALONE?'':`<div class="card"><p class="lab">📲 Garde le Cercle sous la main</p><p style="margin:0 0 8px">${HOW}</p><p class="small" style="margin:0">Ouvre-le ensuite toujours depuis cette icône : c'est là que tes réponses sont gardées.</p></div>`;
  const ready=S.done.l3||nDone()>=13;$('moreCard').innerHTML=ready?MORE:'';$('moreCard2').innerHTML=ready?MORE:'';
 }
 function parcours(){
@@ -389,7 +398,7 @@ function calc(){const g=k=>parseFloat(String(S.f['point-argent:'+k]||'').replace
  const a=g('in')-g('fix'),b=a-g('var'),r1=$('r1');if(!r1)return;
  const e=n=>Math.round(n).toLocaleString('fr-FR')+' €';r1.textContent=e(a);$('r2').textContent=e(b);
  const m=$('rmsg');if(!g('in')){m.style.display='none';return}m.style.display='block';
- m.textContent=a<100?'T\'es pas nulle. T\'as juste pas assez de rentrées. Et ça, ça se règle pas en coupant le café : ça se règle avec une 2e rentrée d\'argent.':'Tu sais où t\'en es, c\'est déjà énorme. Maintenant, on fait grossir la ligne « gagné en ligne ».'}
+ m.textContent=b<0&&a>=100?'Il te manque '+e(-b)+' ce mois-ci. T\'es pas nulle, et maintenant tu le sais avant la fin du mois. On va chercher une 2e rentrée d\'argent.':a<100?'T\'es pas nulle. T\'as juste pas assez de rentrées. Et ça, ça se règle pas en coupant le café : ça se règle avec une 2e rentrée d\'argent.':'Tu sais où t\'en es, c\'est déjà énorme. Maintenant, on fait grossir la ligne « gagné en ligne ».'}
 function openFiche(id){const f=FICHES.find(x=>x.id===id);if(!f)return;
  open(`<p class="lab">${esc(f.src)}</p><h2>${esc(f.t)}</h2>${blocks(f.b,f.id)}<div class="kit">${esc(f.kit)} <a href="${KIT}" target="_blank" rel="noopener">Voir le Kit Liberté</a></div><button class="btn" data-close>J'ai fini ma fiche</button>`);
  S.f[f.id+':v']=1;save();calc();history.replaceState(null,'','#'+id)}
@@ -430,7 +439,7 @@ const BIO=`<p style="opacity:.85">Moi, c'est <b>Moësha</b>. J'ai 23 ans, je sui
 <p style="font-size:12px;opacity:.6;margin:8px 0 0">Mes résultats sont personnels et ne sont pas une garantie de revenus.</p>`;
 const IN=[
  ()=>`<p style="margin:0;color:var(--gold);font-size:13px;font-weight:600">Qui je suis</p><h2>Bienvenue dans le Cercle 🤍</h2>${BIO}`,
- ()=>`<h2>Ta fiche de départ</h2><p style="opacity:.85">Ici, tu apprends les bases du business en ligne, une étape à la fois, même si tu pars de zéro. On commence par 4 petites questions.</p>
+ ()=>`<h2>Ta fiche de départ</h2><p style="opacity:.85">Ici, tu apprends les bases du business en ligne, une étape à la fois, même si tu pars de zéro. On commence par 4 petites questions.</p>${ALONE?'':`<div style="background:rgba(239,229,218,.1);border-radius:16px;padding:14px 16px;margin:0 0 16px;font-size:14px"><b>📲 D'abord, pour ne rien perdre (30 secondes)</b><br>${HOW} Rouvre-le depuis l'icône, puis réponds aux questions.</div>`}
   <div class="fld"><label for="i-name">Ton prénom</label><input id="i-name" value="${esc(S.name||'')}" autocomplete="given-name"></div>
   <label class="chk"><input type="checkbox" id="i-age" ${S.adult?'checked':''}><span>J'ai 18 ans ou plus (le Cercle est réservé aux personnes majeures)</span></label>`,
  ()=>`<h2>Tu en es où ?</h2>${[['A','Je pars de zéro'],['B','J\'ai déjà posté un peu'],['C','J\'ai déjà essayé de vendre']].map(([k,l])=>`<button class="opt ${S.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}`,
@@ -461,7 +470,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-joined]')
  if(d.fiche){openFiche(d.fiche);return}
  if(d.copy){copy(d.copy);return}
  if(d.finish){S.done[d.finish]=1;save();close();toast('Étape faite ⭐');return}
- if(d.post){const txt=d.post==='presente'?presentMsg():(S.f[d.post+':rep']||'').trim();if(!txt){toast('Écris d\'abord ta réponse 🤍');return}await copy(txt);window.open(TG,'_blank','noopener');return}
+ if(d.post){const txt=d.post==='presente'?presentMsg():(S.f[d.post+':rep']||'').trim();if(!txt){toast('Écris d\'abord ta réponse 🤍');return}copyNow(txt);const w=window.open(TG,'_blank');if(!w)location.href=TG;return}
  if('bio' in d){open(`<div class="card dark" style="margin-top:8px"><p class="lab">Qui je suis</p><h2 style="color:var(--b)">Moi, c'est Moësha</h2>${BIO}</div>`);return}
  if(d.lvl){S.lvl=d.lvl;save();intro(2);return}
  if('inext' in d){inext();return}
