@@ -177,7 +177,7 @@ nav svg{width:22px;height:22px}
 
 <script>
 /* mise à jour auto : si une version plus récente existe, on la charge */
-const APPV='2026-12-30c';
+const APPV='2026-12-30d';
 try{if(!sessionStorage.getItem('upd'+APPV)){fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){sessionStorage.setItem('upd'+APPV,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(()=>{})}}catch(e){}
 </script>
 <script>
@@ -354,14 +354,14 @@ function home(){
  $('nextCard').innerHTML=n?`<p class="lab">Ta prochaine étape</p><h2 style="font-size:26px;margin:0 0 6px">${esc(n.t)}</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">${esc(n.s)}</p><button class="btn gold" data-step="${n.id}">J'y vais</button>`
   :`<p class="lab">Bravo 🤍</p><h2 style="font-size:26px;margin:0 0 6px">T'as fini tout le parcours.</h2><p style="margin:0 0 16px;opacity:.8;font-size:14px">Poste-le dans « Victoires », tu le mérites. Une nouvelle leçon arrive bientôt.</p><a class="btn gold" href="${TG}" target="_blank" rel="noopener">Ouvrir le groupe</a>`;
  $('whyCard').innerHTML=S.why?`<div class="card"><p class="lab">Ton pourquoi</p><p class="serif" style="font-size:21px;font-style:italic;margin:0">« ${esc(S.why)} »</p><p class="small" style="margin:10px 0 0">Les jours où t'as la flemme, relis cette phrase.</p></div>`:'';
- $('moreCard').innerHTML=MORE;$('moreCard2').innerHTML=MORE;
+ const ready=S.done.l3||nDone()>=13;$('moreCard').innerHTML=ready?MORE:'';$('moreCard2').innerHTML=ready?MORE:'';
 }
 function parcours(){
  const row=s=>`<button class="step ${S.done[s.id]?'done':''}" data-step="${s.id}"><span class="dot">${S.done[s.id]?'✓':''}</span><span><b>${esc(s.t)}</b><span>${esc(s.s)}</span></span></button>`;
  $('parcoursList').innerHTML=
   `<p class="grp">⭐ Commence ici</p><div class="card" style="padding:6px 16px">${STEPS.slice(0,4).map(row).join('')}</div>`+
   `<p class="grp">📚 Les bases</p><p class="muted" style="margin:0">Si tu pars vraiment de zéro, regarde ces 7 vidéos dans l'ordre.</p><div class="card" style="padding:6px 16px">${STEPS.slice(4,11).map(row).join('')}</div>`+
-  `<p class="grp">✏️ Les leçons</p><p class="muted" style="margin:0">Une par jour, c'est parfait. Chaque leçon a son petit exercice.</p><div class="card" style="padding:6px 16px">${STEPS.slice(11).map(row).join('')}${SOON.map((t,i)=>`<div class="step soon"><span class="dot">${i+6}</span><span><b>Leçon ${i+6} · ${esc(t)}</b><span>bientôt</span></span></div>`).join('')}</div>`;
+  `<p class="grp">✏️ Les leçons</p><p class="muted" style="margin:0">Une par jour, c'est parfait. Chaque leçon a son petit exercice.</p><div class="card" style="padding:6px 16px">${STEPS.slice(11).map(row).join('')}${SOON.map((t,i)=>`<div class="step soon"><span class="dot">${i+6}</span><span><b>Leçon ${i+6} · ${esc(t)}</b><span>bientôt</span></span></div>`).join('')}</div>`+`<p class="grp">🚀 Pour aller plus loin</p>`+MORE;
 }
 function fiches(){
  $('ficheList').innerHTML=FICHES.map(f=>`<button class="fiche ${S.f[f.id+':v']?'ok':''}" data-fiche="${f.id}"><b>${esc(f.t)}</b><span>${esc(f.src)}</span></button>`).join('');
